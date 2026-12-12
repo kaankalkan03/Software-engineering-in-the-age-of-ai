@@ -102,6 +102,8 @@ gh auth login
 
 Follow the prompts and make sure `gh auth status` confirms you are logged in.
 
+> **Windows Troubleshooting Tip:** If `gh` is not recognized after installing GitHub CLI via Winget, close and reopen your terminal or IDE to refresh the PATH environment variable. Run `gh --version` to verify the installation before running `gh auth login`.
+
 ### Clone the course repo
 
 ```bash
