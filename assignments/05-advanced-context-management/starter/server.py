@@ -1,24 +1,11 @@
-"""Data Explorer — MCP server skeleton for Week 5.
+"""Data Explorer — MCP server for Week 5.
 
 Wraps an open country dataset and exposes it to an agent as MCP tools over STDIO.
-One tool is implemented as a worked example; finish the second (and improve error
-handling) to complete the assignment.
-
-Data source: the open `mledoze/countries` dataset (the data REST Countries was built
-on), served as one JSON file from GitHub. No API key. It is fetched over HTTPS on the
-first call and cached in memory, so HTTP errors and timeouts are still real failure
-modes your tools must handle.
-
-Setup:
-    pip install -r requirements.txt
-Run (STDIO) — register this command in your MCP client (e.g. Claude Desktop / an IDE):
-    python server.py
 """
 import httpx
 from mcp.server.fastmcp import FastMCP
 
 DATA_URL = "https://raw.githubusercontent.com/mledoze/countries/master/countries.json"
-# Each country has a 3-letter `cca3` code; its flag lives at this URL.
 FLAG_URL = "https://raw.githubusercontent.com/mledoze/countries/master/data/{cca3}.svg"
 
 mcp = FastMCP("data-explorer")
@@ -40,14 +27,23 @@ def load_countries() -> list[dict]:
 def search_countries(query: str, limit: int = 5) -> list[dict]:
     """Search countries by name. Returns a list of {name, capital, region, subregion}.
 
-    This tool is a WORKED EXAMPLE — study how it validates input, fetches the data,
-    handles errors, and returns model-friendly data.
+    Args:
+        query: Search term for country name.
+        limit: Maximum number of results to return (default 5).
     """
-    if not query.strip():
-        return [{"error": "query must not be empty"}]
+    if not isinstance(query, str) or not query.strip():
+        return [{"error": "query must not be empty or invalid"}]
+    
+    try:
+        limit = int(limit)
+        if limit <= 0:
+            limit = 5
+    except (TypeError, ValueError):
+        limit = 5
+
     try:
         countries = load_countries()
-    except httpx.HTTPError as exc:
+    except (httpx.HTTPError, httpx.TimeoutException) as exc:
         return [{"error": f"upstream request failed: {exc}"}]
 
     q = query.strip().lower()
@@ -55,7 +51,7 @@ def search_countries(query: str, limit: int = 5) -> list[dict]:
         c for c in countries
         if q in c["name"]["common"].lower() or q in c["name"]["official"].lower()
     ]
-    # No matches is not an error: return an empty list.
+    
     results = []
     for c in matches[:limit]:
         results.append(
@@ -69,16 +65,57 @@ def search_countries(query: str, limit: int = 5) -> list[dict]:
     return results
 
 
-# TODO: Implement a SECOND tool, get_country_details(name), returning currencies,
-# languages, borders, and the flag URL. Reuse the error-handling pattern above.
-# Useful fields on each country record:
-#   c["currencies"]  -> {"EUR": {"name": "Euro", "symbol": "€"}, ...}
-#   c["languages"]   -> {"deu": "German", ...}
-#   c["borders"]     -> ["AUT", "BEL", ...]   (cca3 codes of neighbours)
-#   c["cca3"]        -> "DEU"                  (use FLAG_URL.format(cca3=...))
-# @mcp.tool()
-# def get_country_details(name: str) -> dict:
-#     ...
+@mcp.tool()
+def get_country_details(name: str) -> dict:
+    """Get detailed information for a specific country by name.
+    
+    Returns currencies, languages, borders, flag URL, capital, region, and subregion.
+
+    Args:
+        name: Exact or partial name of the country.
+    """
+    if not isinstance(name, str) or not name.strip():
+        return {"error": "name must not be empty or invalid"}
+
+    try:
+        countries = load_countries()
+    except (httpx.HTTPError, httpx.TimeoutException) as exc:
+        return {"error": f"upstream request failed: {exc}"}
+
+    q = name.strip().lower()
+    
+    # 1. Try exact match on common or official name
+    match = None
+    for c in countries:
+        if c["name"]["common"].lower() == q or c["name"]["official"].lower() == q:
+            match = c
+            break
+            
+    # 2. If no exact match, try substring match
+    if not match:
+        for c in countries:
+            if q in c["name"]["common"].lower() or q in c["name"]["official"].lower():
+                match = c
+                break
+
+    if not match:
+        return {"error": f"country not found: {name}"}
+
+    cca3 = match.get("cca3")
+    flag_url = FLAG_URL.format(cca3=cca3) if cca3 else None
+
+    return {
+        "name": match["name"]["common"],
+        "official_name": match["name"]["official"],
+        "cca3": cca3,
+        "capital": (match.get("capital") or [None])[0],
+        "region": match.get("region"),
+        "subregion": match.get("subregion"),
+        "currencies": match.get("currencies") or {},
+        "languages": match.get("languages") or {},
+        "borders": match.get("borders") or [],
+        "flag_url": flag_url,
+    }
 
 
 if __name__ == "__main__":
