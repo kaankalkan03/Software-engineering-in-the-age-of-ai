@@ -1,6 +1,6 @@
 import pytest
 
-from shopcart.pricing import apply_discount, apply_tax
+from shopcart.pricing import apply_discount, apply_tax, shipping_fee
 
 
 def test_apply_tax():
@@ -22,3 +22,11 @@ def test_fixed_discount_never_negative():
 def test_invalid_code_raises():
     with pytest.raises(ValueError):
         apply_discount(1000, "BOGUS")
+
+
+def test_shipping_fee_rules():
+    assert shipping_fee(0, 0) == 0
+    assert shipping_fee(4000, 4000) == 599
+    assert shipping_fee(6000, 6000) == 0
+    assert shipping_fee(6000, 4500) == 599
+    assert shipping_fee(5000, 5000) == 0
