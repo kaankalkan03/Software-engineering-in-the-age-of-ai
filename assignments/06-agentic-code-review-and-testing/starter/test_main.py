@@ -1,5 +1,8 @@
+import datetime
+
 from fastapi.testclient import TestClient
 
+import main
 from main import app
 
 client = TestClient(app)
@@ -25,3 +28,79 @@ def test_checkin_flow():
 def test_checkin_unknown_habit_404():
     r = client.post("/habits/99999/checkin", json={"day": "2026-09-22"})
     assert r.status_code == 404
+
+
+def test_habit_summary_normal(monkeypatch):
+    monkeypatch.setattr(
+        main.datetime,
+        "date",
+        type(
+            "MockDate",
+            (datetime.date,),
+            {"today": lambda: datetime.date.fromisoformat("2026-09-28")},
+        ),
+    )
+    hid = client.post("/habits", json={"name": "Running"}).json()["id"]
+    client.post(f"/habits/{hid}/checkin", json={"day": "2026-09-25"})
+    client.post(f"/habits/{hid}/checkin", json={"day": "2026-09-28"})
+
+    r = client.get(f"/habits/{hid}/summary")
+    assert r.status_code == 200
+    assert r.json() == {"habit_id": hid, "count": 2}
+
+
+def test_habit_summary_boundary_dates(monkeypatch):
+    monkeypatch.setattr(
+        main.datetime,
+        "date",
+        type(
+            "MockDate",
+            (datetime.date,),
+            {"today": lambda: datetime.date.fromisoformat("2026-09-28")},
+        ),
+    )
+    hid = client.post("/habits", json={"name": "Meditation"}).json()["id"]
+    today = "2026-09-28"
+    start_date = "2026-09-22"  # 6 days before 2026-09-28 (included)
+    older_date = "2026-09-21"  # 7 days before 2026-09-28 (excluded)
+    future_date = "2026-09-29"  # future date (excluded)
+
+    client.post(f"/habits/{hid}/checkin", json={"day": start_date})
+    client.post(f"/habits/{hid}/checkin", json={"day": today})
+    client.post(f"/habits/{hid}/checkin", json={"day": older_date})
+    client.post(f"/habits/{hid}/checkin", json={"day": future_date})
+
+    r = client.get(f"/habits/{hid}/summary")
+    assert r.status_code == 200
+    assert r.json() == {"habit_id": hid, "count": 2}
+
+
+def test_habit_summary_zero_checkins(monkeypatch):
+    monkeypatch.setattr(
+        main.datetime,
+        "date",
+        type(
+            "MockDate",
+            (datetime.date,),
+            {"today": lambda: datetime.date.fromisoformat("2026-09-28")},
+        ),
+    )
+    hid = client.post("/habits", json={"name": "Reading"}).json()["id"]
+    r = client.get(f"/habits/{hid}/summary")
+    assert r.status_code == 200
+    assert r.json() == {"habit_id": hid, "count": 0}
+
+
+def test_summary_unknown_habit_404(monkeypatch):
+    monkeypatch.setattr(
+        main.datetime,
+        "date",
+        type(
+            "MockDate",
+            (datetime.date,),
+            {"today": lambda: datetime.date.fromisoformat("2026-09-28")},
+        ),
+    )
+    r = client.get("/habits/99999/summary")
+    assert r.status_code == 404
+    assert r.json()["detail"] == "unknown habit"

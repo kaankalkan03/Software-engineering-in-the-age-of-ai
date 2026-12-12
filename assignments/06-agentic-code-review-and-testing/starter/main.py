@@ -10,6 +10,7 @@ Test:
     pytest
 """
 
+import datetime
 import sqlite3
 from contextlib import closing
 from pathlib import Path
@@ -92,3 +93,25 @@ def list_checkins(habit_id: int):
             "SELECT day FROM checkins WHERE habit_id = ? ORDER BY day", (habit_id,)
         ).fetchall()
     return [r["day"] for r in rows]
+
+
+@app.get("/habits/{habit_id}/summary")
+def get_habit_summary(habit_id: int):
+    with closing(get_db()) as conn:
+        habit = conn.execute(
+            "SELECT id FROM habits WHERE id = ?", (habit_id,)
+        ).fetchone()
+        if habit is None:
+            raise HTTPException(status_code=404, detail="unknown habit")
+
+        current_date = datetime.date.today()
+        start_date = current_date - datetime.timedelta(days=6)
+
+        row = conn.execute(
+            """SELECT COUNT(*) as count FROM checkins
+               WHERE habit_id = ? AND day >= ? AND day <= ?""",
+            (habit_id, start_date.isoformat(), current_date.isoformat()),
+        ).fetchone()
+
+        count = row["count"] if row else 0
+        return {"habit_id": habit_id, "count": count}
