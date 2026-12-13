@@ -1,0 +1,706 @@
+{
+  "sentiment_runs": [
+    {
+      "id": 1,
+      "task": "sentiment",
+      "input": "This product totally changed my morning routine!",
+      "output": "Positive",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "latency": 0.9156284332275391,
+      "token_usage": {
+        "completion_tokens": 1,
+        "prompt_tokens": 20,
+        "total_tokens": 21,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": null,
+          "rejected_prediction_tokens": null,
+          "text_tokens": 1,
+          "image_tokens": null,
+          "video_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": null,
+          "image_tokens": null,
+          "text_tokens": 20,
+          "video_tokens": null,
+          "initial_prompt_tokens": null
+        },
+        "cache_read_input_tokens": null,
+        "cache_creation_input_tokens": null
+      },
+      "estimated_cost": 8.5e-06,
+      "fallback_status": false,
+      "status": "success"
+    },
+    {
+      "id": 2,
+      "task": "sentiment",
+      "input": "Worst customer service ever, I waited 2 hours on hold.",
+      "output": "Negative",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "latency": 0.5761396884918213,
+      "token_usage": {
+        "completion_tokens": 1,
+        "prompt_tokens": 25,
+        "total_tokens": 26,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": null,
+          "rejected_prediction_tokens": null,
+          "text_tokens": 1,
+          "image_tokens": null,
+          "video_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": null,
+          "image_tokens": null,
+          "text_tokens": 25,
+          "video_tokens": null,
+          "initial_prompt_tokens": null
+        },
+        "cache_read_input_tokens": null,
+        "cache_creation_input_tokens": null
+      },
+      "estimated_cost": 9.999999999999999e-06,
+      "fallback_status": false,
+      "status": "success"
+    },
+    {
+      "id": 3,
+      "task": "sentiment",
+      "input": "It's okay, nothing special but gets the job done.",
+      "output": "Neutral",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "latency": 0.5207839012145996,
+      "token_usage": {
+        "completion_tokens": 1,
+        "prompt_tokens": 25,
+        "total_tokens": 26,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": null,
+          "rejected_prediction_tokens": null,
+          "text_tokens": 1,
+          "image_tokens": null,
+          "video_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": null,
+          "image_tokens": null,
+          "text_tokens": 25,
+          "video_tokens": null,
+          "initial_prompt_tokens": null
+        },
+        "cache_read_input_tokens": null,
+        "cache_creation_input_tokens": null
+      },
+      "estimated_cost": 9.999999999999999e-06,
+      "fallback_status": false,
+      "status": "success"
+    },
+    {
+      "id": 4,
+      "task": "sentiment",
+      "input": "Absolutely breathtaking quality and design, worth every penny!",
+      "output": "Positive",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "latency": 0.3236839771270752,
+      "token_usage": {
+        "completion_tokens": 1,
+        "prompt_tokens": 22,
+        "total_tokens": 23,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": null,
+          "rejected_prediction_tokens": null,
+          "text_tokens": 1,
+          "image_tokens": null,
+          "video_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": null,
+          "image_tokens": null,
+          "text_tokens": 22,
+          "video_tokens": null,
+          "initial_prompt_tokens": null
+        },
+        "cache_read_input_tokens": null,
+        "cache_creation_input_tokens": null
+      },
+      "estimated_cost": 9.1e-06,
+      "fallback_status": false,
+      "status": "success"
+    },
+    {
+      "id": 5,
+      "task": "sentiment",
+      "input": "Terrible experience, broke on the very first use.",
+      "output": "Negative",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "latency": 0.7364158630371094,
+      "token_usage": {
+        "completion_tokens": 1,
+        "prompt_tokens": 22,
+        "total_tokens": 23,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": null,
+          "rejected_prediction_tokens": null,
+          "text_tokens": 1,
+          "image_tokens": null,
+          "video_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": null,
+          "image_tokens": null,
+          "text_tokens": 22,
+          "video_tokens": null,
+          "initial_prompt_tokens": null
+        },
+        "cache_read_input_tokens": null,
+        "cache_creation_input_tokens": null
+      },
+      "estimated_cost": 9.1e-06,
+      "fallback_status": false,
+      "status": "success"
+    },
+    {
+      "id": 6,
+      "task": "sentiment",
+      "input": "Decent purchase for the price, shipping was fast.",
+      "output": "Positive",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "latency": 0.5275800228118896,
+      "token_usage": {
+        "completion_tokens": 1,
+        "prompt_tokens": 23,
+        "total_tokens": 24,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": null,
+          "rejected_prediction_tokens": null,
+          "text_tokens": 1,
+          "image_tokens": null,
+          "video_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": null,
+          "image_tokens": null,
+          "text_tokens": 23,
+          "video_tokens": null,
+          "initial_prompt_tokens": null
+        },
+        "cache_read_input_tokens": null,
+        "cache_creation_input_tokens": null
+      },
+      "estimated_cost": 9.4e-06,
+      "fallback_status": false,
+      "status": "success"
+    },
+    {
+      "id": 7,
+      "task": "sentiment",
+      "input": "I am thoroughly disappointed with this purchase.",
+      "output": "Negative",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "latency": 0.7603809833526611,
+      "token_usage": {
+        "completion_tokens": 1,
+        "prompt_tokens": 20,
+        "total_tokens": 21,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": null,
+          "rejected_prediction_tokens": null,
+          "text_tokens": 1,
+          "image_tokens": null,
+          "video_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": null,
+          "image_tokens": null,
+          "text_tokens": 20,
+          "video_tokens": null,
+          "initial_prompt_tokens": null
+        },
+        "cache_read_input_tokens": null,
+        "cache_creation_input_tokens": null
+      },
+      "estimated_cost": 8.5e-06,
+      "fallback_status": false,
+      "status": "success"
+    },
+    {
+      "id": 8,
+      "task": "sentiment",
+      "input": "Exceeded all my expectations! Highly recommended.",
+      "output": "Positive",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "latency": 0.45354557037353516,
+      "token_usage": {
+        "completion_tokens": 1,
+        "prompt_tokens": 21,
+        "total_tokens": 22,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": null,
+          "rejected_prediction_tokens": null,
+          "text_tokens": 1,
+          "image_tokens": null,
+          "video_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": null,
+          "image_tokens": null,
+          "text_tokens": 21,
+          "video_tokens": null,
+          "initial_prompt_tokens": null
+        },
+        "cache_read_input_tokens": null,
+        "cache_creation_input_tokens": null
+      },
+      "estimated_cost": 8.8e-06,
+      "fallback_status": false,
+      "status": "success"
+    },
+    {
+      "id": 9,
+      "task": "sentiment",
+      "input": "Mediocre performance, wouldn't buy again.",
+      "output": "Negative",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "latency": 0.8652591705322266,
+      "token_usage": {
+        "completion_tokens": 1,
+        "prompt_tokens": 22,
+        "total_tokens": 23,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": null,
+          "rejected_prediction_tokens": null,
+          "text_tokens": 1,
+          "image_tokens": null,
+          "video_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": null,
+          "image_tokens": null,
+          "text_tokens": 22,
+          "video_tokens": null,
+          "initial_prompt_tokens": null
+        },
+        "cache_read_input_tokens": null,
+        "cache_creation_input_tokens": null
+      },
+      "estimated_cost": 9.1e-06,
+      "fallback_status": false,
+      "status": "success"
+    },
+    {
+      "id": 10,
+      "task": "sentiment",
+      "input": "Phenomenal support team resolved my issue instantly!",
+      "output": "Positive",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "latency": 0.6942965984344482,
+      "token_usage": {
+        "completion_tokens": 1,
+        "prompt_tokens": 21,
+        "total_tokens": 22,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": null,
+          "rejected_prediction_tokens": null,
+          "text_tokens": 1,
+          "image_tokens": null,
+          "video_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": null,
+          "image_tokens": null,
+          "text_tokens": 21,
+          "video_tokens": null,
+          "initial_prompt_tokens": null
+        },
+        "cache_read_input_tokens": null,
+        "cache_creation_input_tokens": null
+      },
+      "estimated_cost": 8.8e-06,
+      "fallback_status": false,
+      "status": "success"
+    }
+  ],
+  "bug_runs": [
+    {
+      "id": 1,
+      "task": "bug_explanation",
+      "input": "def avg(xs): return sum(xs) / len(xs)  # crashes on []",
+      "output": "### The Bug\n\nThe function `avg(xs)` crashes when passed an empty list `[]` with a `ZeroDivisionError`. \n\n**Why it happens:** \n1. `sum([])` evaluates to `0`.\n2. `len([])` evaluates to `0`.\n3. The code attempts to calculate `0 / 0`, which is mathematically undefined and throws an exception in Python.\n\n---\n\n### Suggested Fixes\n\nDepending on how you want your program to handle empty lists, here are the most common solutions:\n\n#### 1. Return `None` (Recommended for general use)\nThis prevents the crash and allows the calling code to check if a valid average was returned.\n\n```python\ndef avg(xs):\n    return sum(xs) / len(xs) if xs else None\n```\n\n#### 2. Return `0` (or `0.0`)\nUseful if your business logic treats an empty dataset as having an average of zero.\n\n```python\ndef avg(xs):\n    return sum(xs) / len(xs) if xs else 0\n```\n\n#### 3. Use `try-except` (Catching the exception)\nPython's \"EAFP\" (Easier to Ask for Forgiveness than Permission) approach.\n\n```python\ndef avg(xs):\n    try:\n        return sum(xs) / len(xs)\n    except ZeroDivisionError:\n        return None  # Or 0, depending on your needs\n```",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "latency": 1.4150466918945312,
+      "token_usage": {
+        "completion_tokens": 319,
+        "prompt_tokens": 33,
+        "total_tokens": 352,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": null,
+          "rejected_prediction_tokens": null,
+          "text_tokens": 319,
+          "image_tokens": null,
+          "video_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": null,
+          "image_tokens": null,
+          "text_tokens": 33,
+          "video_tokens": null,
+          "initial_prompt_tokens": null
+        },
+        "cache_read_input_tokens": null,
+        "cache_creation_input_tokens": null
+      },
+      "estimated_cost": 0.0008074,
+      "fallback_status": true,
+      "status": "success"
+    },
+    {
+      "id": 2,
+      "task": "bug_explanation",
+      "input": "def get_item(lst, idx): return lst[idx]  # IndexError on out of bounds",
+      "output": "### The Bug\n\nThe bug in this code is an **`IndexError`**. \n\nPython lists are zero-indexed. If the `idx` passed to the function is greater than or equal to the length of the list, or if it is a negative number whose absolute value exceeds the length of the list, Python will raise an `IndexError` and crash the program.\n\n### The Fix\n\nDepending on what you want the function to do when an invalid index is provided, here are the two most common ways to fix it:\n\n#### Option 1: Return a default value (e.g., `None`) if out of bounds\nThis is useful if you want to handle the error gracefully without crashing.\n\n```python\ndef get_item(lst, idx):\n    try:\n        return lst[idx]\n    except IndexError:\n        return None  # Or any default value you prefer\n```\n*Alternatively, using bounds checking:*\n```python\ndef get_item(lst, idx):\n    if -len(lst) <= idx < len(lst):\n        return lst[idx]\n    return None\n```\n\n#### Option 2: Use Python's EAFP (Easier to Ask for Forgiveness than Permission) principle\nIf expecting valid indices most of the time, letting Python raise the error and catching it is considered \"Pythonic,\" but you should document it or handle it where the function is called. If you want to provide a clearer error message, you can raise a custom exception:\n\n```python\ndef get_item(lst, idx):\n    try:\n        return lst[idx]\n    except IndexError:\n        raise ValueError(f\"Index {idx} is out of bounds for list of length {len(lst)}\")\n```",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "latency": 1.4598536491394043,
+      "token_usage": {
+        "completion_tokens": 372,
+        "prompt_tokens": 34,
+        "total_tokens": 406,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": null,
+          "rejected_prediction_tokens": null,
+          "text_tokens": 372,
+          "image_tokens": null,
+          "video_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": null,
+          "image_tokens": null,
+          "text_tokens": 34,
+          "video_tokens": null,
+          "initial_prompt_tokens": null
+        },
+        "cache_read_input_tokens": null,
+        "cache_creation_input_tokens": null
+      },
+      "estimated_cost": 0.0009402000000000001,
+      "fallback_status": true,
+      "status": "success"
+    },
+    {
+      "id": 3,
+      "task": "bug_explanation",
+      "input": "def parse_int(s): return int(s)  # ValueError on non-numeric string",
+      "output": "### The Bug\n\nThe function lacks error handling. In Python, `int(s)` will raise:\n1. **`ValueError`** if the string is not a valid integer representation (e.g., `'abc'`, `''`, or `'12.34'`).\n2. **`TypeError`** if `s` is of an incompatible type (e.g., `None` or a list).\n\nIf the input is untrusted or comes from external sources (like user input or an API), an invalid value will cause an unhandled exception and crash your program.\n\n---\n\n### Suggested Fixes\n\n#### Option 1: Return `None` (or a fallback) on failure\nWrap the conversion in a `try...except` block to safely catch `ValueError` and `TypeError`:\n\n```python\ndef parse_int(s, default=None):\n    try:\n        return int(s)\n    except (ValueError, TypeError):\n        return default\n```\n\n**Usage:**\n```python\nprint(parse_int(\"42\"))       # Output: 42\nprint(parse_int(\"abc\"))      # Output: None\nprint(parse_int(\"abc\", 0))   # Output: 0\nprint(parse_int(None))       # Output: None\n```\n\n---\n\n#### Option 2: Support string representations of floats (e.g., `\"12.0\"`)\nIf you also want to convert strings that contain decimal numbers into integers, convert via `float` first:\n\n```python\ndef parse_int(s, default=None):\n    try:\n        return int(float(s))\n    except (ValueError, TypeError):\n        return default\n```\n\n**Usage:**\n```python\nprint(parse_int(\"12.9\"))     # Output: 12\nprint(parse_int(\"abc\"))      # Output: None\n```",
+      "model": "gemini/gemini-3.8-flash",
+      "latency": 18.34241771697998,
+      "token_usage": {
+        "completion_tokens": 1021,
+        "prompt_tokens": 33,
+        "total_tokens": 1054,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 611,
+          "rejected_prediction_tokens": null,
+          "text_tokens": 410,
+          "image_tokens": null,
+          "video_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": null,
+          "image_tokens": null,
+          "text_tokens": 33,
+          "video_tokens": null,
+          "initial_prompt_tokens": null
+        },
+        "cache_read_input_tokens": null,
+        "cache_creation_input_tokens": null
+      },
+      "estimated_cost": 0.0038534999999999997,
+      "fallback_status": false,
+      "status": "success"
+    },
+    {
+      "id": 4,
+      "task": "bug_explanation",
+      "input": "def divide(a, b): return a / b  # ZeroDivisionError when b == 0",
+      "output": "### The Bug\n\nThe bug in the code is a **`ZeroDivisionError`**. \n\nIn mathematics and programming, dividing a number by zero is undefined. When the `b` parameter is passed as `0`, the expression `a / b` attempts to perform division by zero, causing the program to crash and raise an unhandled exception.\n\n---\n\n### The Fix\n\nYou can fix this bug by handling the edge case where `b` is `0` before performing the division. Depending on your use case, here are a few ways to fix it:\n\n#### Option 1: Return a default value (e.g., `None` or a custom message)\n```python\ndef divide(a, b):\n    if b == 0:\n        return None  # Or \"Error: Division by zero\"\n    return a / b\n```\n\n#### Option 2: Raise a more descriptive exception\nIf passing `b = 0` is considered invalid input for your function, it's best to raise a `ValueError`, which is more descriptive than letting Python crash with a `ZeroDivisionError`.\n```python\ndef divide(a, b):\n    if b == 0:\n        raise ValueError(\"Denominator cannot be zero.\")\n    return a / b\n```\n\n#### Option 3: Use `try-except` (Pythonic \"Easier to Ask for Forgiveness than Permission\")\n```python\ndef divide(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return \"Cannot divide by zero\"\n```",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "latency": 1.2555665969848633,
+      "token_usage": {
+        "completion_tokens": 335,
+        "prompt_tokens": 34,
+        "total_tokens": 369,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": null,
+          "rejected_prediction_tokens": null,
+          "text_tokens": 335,
+          "image_tokens": null,
+          "video_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": null,
+          "image_tokens": null,
+          "text_tokens": 34,
+          "video_tokens": null,
+          "initial_prompt_tokens": null
+        },
+        "cache_read_input_tokens": null,
+        "cache_creation_input_tokens": null
+      },
+      "estimated_cost": 0.0008477000000000001,
+      "fallback_status": true,
+      "status": "success"
+    },
+    {
+      "id": 5,
+      "task": "bug_explanation",
+      "input": "def find_key(d, k): return d[k]  # KeyError if key missing",
+      "output": "### The Bug\n\nThe bug in this code is that it attempts to access a dictionary using bracket notation (`d[k]`). If the key `k` does not exist in the dictionary `d`, Python will raise a **`KeyError`** and crash the program.\n\n---\n\n### Suggested Fixes\n\nDepending on how you want to handle a missing key, here are the three best ways to fix it:\n\n#### 1. Return a default value (e.g., `None`) if the key is missing\nUse the dictionary's built-in `.get()` method. This is the most Pythonic approach.\n\n```python\ndef find_key(d, k):\n    return d.get(k)  # Returns None if 'k' is not in 'd'\n\n\n# You can also specify a custom default value:\ndef find_key_with_default(d, k, default=None):\n    return d.get(k, default)\n```\n\n#### 2. Handle the exception explicitly (`try/except`)\nUse this approach if you need to log an error, print a warning, or perform alternative logic when the key is missing.\n\n```python\ndef find_key(d, k):\n    try:\n        return d[k]\n    except KeyError:\n        return None  # Or raise a custom error, log it, etc.\n```\n\n#### 3. Check for existence beforehand (`if/in`)\nUse this if you need to run specific validation checks before attempting retrieval.\n\n```python\ndef find_key(d, k):\n    if k in d:\n        return d[k]\n    return None\n```",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "latency": 2.2417116165161133,
+      "token_usage": {
+        "completion_tokens": 357,
+        "prompt_tokens": 33,
+        "total_tokens": 390,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": null,
+          "rejected_prediction_tokens": null,
+          "text_tokens": 357,
+          "image_tokens": null,
+          "video_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": null,
+          "image_tokens": null,
+          "text_tokens": 33,
+          "video_tokens": null,
+          "initial_prompt_tokens": null
+        },
+        "cache_read_input_tokens": null,
+        "cache_creation_input_tokens": null
+      },
+      "estimated_cost": 0.0009024,
+      "fallback_status": true,
+      "status": "success"
+    },
+    {
+      "id": 6,
+      "task": "bug_explanation",
+      "input": "def head(lst): return lst[0]  # IndexError on empty list",
+      "output": "### The Bug\n\nThe function `head(lst)` attempts to return the first element of the input list (`lst[0]`). If the list is empty (`[]`), there is no element at index `0`, which raises an `IndexError: list index out of range`.\n\n---\n\n### Suggested Fixes\n\nDepending on how you want to handle empty lists, here are a few ways to fix or improve the code:\n\n#### 1. Return a default value (e.g., `None`) if the list is empty\nThis is the safest approach if an empty list is a normal occurrence in your program.\n\n```python\ndef head(lst):\n    return lst[0] if lst else None\n```\n\n#### 2. Raise a descriptive error\nIf an empty list is considered an invalid state/bug earlier in your program, you can catch it and raise a more informative exception.\n\n```python\ndef head(lst):\n    if not lst:\n        raise ValueError(\"Cannot get the head of an empty list.\")\n    return lst[0]\n```\n\n#### 3. Using Python's built-in `next()` with an iterator (Advanced)\nIf you are working with large data streams or want a concise Pythonic way, you can convert the list to an iterator and provide a default.\n\n```python\ndef head(lst, default=None):\n    return next(iter(lst), default)\n```",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "latency": 1.2383131980895996,
+      "token_usage": {
+        "completion_tokens": 301,
+        "prompt_tokens": 29,
+        "total_tokens": 330,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": null,
+          "rejected_prediction_tokens": null,
+          "text_tokens": 301,
+          "image_tokens": null,
+          "video_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": null,
+          "image_tokens": null,
+          "text_tokens": 29,
+          "video_tokens": null,
+          "initial_prompt_tokens": null
+        },
+        "cache_read_input_tokens": null,
+        "cache_creation_input_tokens": null
+      },
+      "estimated_cost": 0.0007612000000000001,
+      "fallback_status": true,
+      "status": "success"
+    },
+    {
+      "id": 7,
+      "task": "bug_explanation",
+      "input": "def concat(a, b): return a + b  # TypeError if mixing types",
+      "output": "### The Bug\n\nThe bug in the code is a **`TypeError`** that occurs when you attempt to concatenate (using the `+` operator) two variables of incompatible types\u2014for example, trying to add a `str` and an `int` (like `concat(\"Age: \", 25)`). \n\nIn Python, the `+` operator is heavily overloaded. It concatenates sequences (like `str`, `list`, `tuple`) and adds numeric types (like `int`, `float`). However, it **does not implicitly convert** types. Attempting to do ` \"Hello\" + 5 ` raises:\n> `TypeError: can only concatenate str (not \"int\") to str`\n\n---\n\n### The Fix\n\nDepending on what you want the function to do, here are a few ways to fix or make it robust:\n\n#### Fix 1: Convert everything to strings (Safe concatenation)\nIf the goal is always to combine inputs as text, cast both arguments to `str` before adding them:\n\n```python\ndef concat(a, b):\n    return str(a) + str(b)\n\n\n# Example:\nprint(concat(\"Score: \", 100))  # Output: \"Score: 100\"\n```\n\n#### Fix 2: Type checking and handling (Defensive programming)\nIf you want to allow adding numbers together *or* concatenating strings, but prevent invalid mixing (or handle them gracefully), you can check the types first:\n\n```python\ndef concat(a, b):\n    # If both are numbers, add them mathematically\n    if isinstance(a, (int, float)) and isinstance(b, (int, float)):\n        return a + b\n    # Otherwise, convert both to strings and concatenate\n    return str(a) + str(b)\n\n\n# Example:\nprint(concat(5, 10))  # Output: 15 (Addition)\nprint(concat(\"Hello \", 5))  # Output: \"Hello 5\" (Concatenation)\n```",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "latency": 1.4289610385894775,
+      "token_usage": {
+        "completion_tokens": 440,
+        "prompt_tokens": 30,
+        "total_tokens": 470,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": null,
+          "rejected_prediction_tokens": null,
+          "text_tokens": 440,
+          "image_tokens": null,
+          "video_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": null,
+          "image_tokens": null,
+          "text_tokens": 30,
+          "video_tokens": null,
+          "initial_prompt_tokens": null
+        },
+        "cache_read_input_tokens": null,
+        "cache_creation_input_tokens": null
+      },
+      "estimated_cost": 0.001109,
+      "fallback_status": true,
+      "status": "success"
+    },
+    {
+      "id": 8,
+      "task": "bug_explanation",
+      "input": "def get_len(x): return len(x)  # TypeError if x is None or int",
+      "output": "### The Bug\n\nThe bug in this code is a **`TypeError`** that occurs when the input `x` is of a type that does not have a defined length, such as `NoneType` (i.e., `None`) or an `int` (integer). \n\nThe `len()` function in Python expects an object that is a collection (like a string, list, dictionary, or tuple) or defines the `__len__()` method. \n* Calling `len(None)` raises: `TypeError: object of type 'NoneType' has no len()`\n* Calling `len(5)` raises: `TypeError: object of type 'int' has no len()`\n\n---\n\n### The Fix\n\nTo fix this, you should handle unexpected types gracefully. Depending on your use case, you can use one of the following approaches:\n\n#### 1. Conditional Check (Return `0` for invalid types)\nIf you want to treat `None` or non-sized objects as having a length of `0`:\n\n```python\ndef get_len(x):\n    if x is None or isinstance(x, int):\n        return 0\n    return len(x)\n```\n\n#### 2. Using `try-except` (Duck Typing approach)\nIf you want to catch the `TypeError` and fall back to a default value:\n\n```python\ndef get_len(x):\n    try:\n        return len(x)\n    except TypeError:\n        return 0  # or return None, depending on requirements\n```\n\n#### 3. Type Hinting (For modern Python / IDE warnings)\nIf you want to be explicit about what the function accepts:\n\n```python\nfrom typing import Sized\n\ndef get_len(x: Sized) -> int:\n    return len(x)\n```\n*(Note: Type hints alone won't prevent the `TypeError` at runtime, but tools like `mypy` or your IDE will warn you if you try to pass an `int` or `None` to it).*",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "latency": 2.005051374435425,
+      "token_usage": {
+        "completion_tokens": 438,
+        "prompt_tokens": 34,
+        "total_tokens": 472,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": null,
+          "rejected_prediction_tokens": null,
+          "text_tokens": 438,
+          "image_tokens": null,
+          "video_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": null,
+          "image_tokens": null,
+          "text_tokens": 34,
+          "video_tokens": null,
+          "initial_prompt_tokens": null
+        },
+        "cache_read_input_tokens": null,
+        "cache_creation_input_tokens": null
+      },
+      "estimated_cost": 0.0011052,
+      "fallback_status": true,
+      "status": "success"
+    },
+    {
+      "id": 9,
+      "task": "bug_explanation",
+      "input": "def pop_item(lst): return lst.pop()  # IndexError on empty list",
+      "output": "### The Bug\n\nThe bug is an **`IndexError: pop from empty list`**. \n\nThe `.pop()` method removes and returns the last item of a list. However, if the list is already empty (`[]`), Python has no items to remove, which causes the program to crash with an `IndexError`.\n\n---\n\n### The Fix\n\nYou should check if the list is empty before attempting to pop an item. Depending on what you want your function to do when the list is empty, here are the two best ways to fix it:\n\n#### Option 1: Return `None` if the list is empty (Safest approach)\n```python\ndef pop_item(lst):\n    if not lst:\n        return None\n    return lst.pop()\n```\n\n#### Option 2: Provide a custom default value (Like dictionary `.get()`)\n```python\ndef pop_item(lst, default=None):\n    if not lst:\n        return default\n    return lst.pop()\n```",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "latency": 1.133446216583252,
+      "token_usage": {
+        "completion_tokens": 215,
+        "prompt_tokens": 31,
+        "total_tokens": 246,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": null,
+          "rejected_prediction_tokens": null,
+          "text_tokens": 215,
+          "image_tokens": null,
+          "video_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": null,
+          "image_tokens": null,
+          "text_tokens": 31,
+          "video_tokens": null,
+          "initial_prompt_tokens": null
+        },
+        "cache_read_input_tokens": null,
+        "cache_creation_input_tokens": null
+      },
+      "estimated_cost": 0.0005468,
+      "fallback_status": true,
+      "status": "success"
+    },
+    {
+      "id": 10,
+      "task": "bug_explanation",
+      "input": "def access_attr(obj): return obj.val  # AttributeError if obj is None",
+      "output": "### The Bug\n\nThe bug in the code is that it assumes the passed object (`obj`) will always have a `val` attribute. \n\nIf `obj` is `None` (or any other object that does not have a `val` attribute), Python will raise an **`AttributeError: 'NoneType' object has no attribute 'val'`**. This will crash your program unless it is explicitly caught by a `try-except` block.\n\n---\n\n### Suggested Fixes\n\nDepending on how you want to handle the case where `obj` is `None`, here are the most common ways to fix it:\n\n#### 1. Return a default value (Safest & most Pythonic)\nIf it's acceptable for the function to return `None` (or another default value) when `obj` is missing or `None`, you can check for it or use `getattr()`:\n\n```python\ndef access_attr(obj):\n    # Returns obj.val if it exists, otherwise returns None (or a specified default)\n    return getattr(obj, \"val\", None)\n```\n\n#### 2. Explicit `None` check\nIf you want to be explicit about handling `None` before trying to access the attribute:\n\n```python\ndef access_attr(obj):\n    if obj is None:\n        return None  # Or raise a custom error, or handle it as needed\n    return obj.val\n```\n\n#### 3. Using the Walrus Operator (Python 3.8+)\nIf you want to assign and check in one line:\n\n```python\ndef access_attr(obj):\n    return obj.val if obj is not None else None\n```",
+      "model": "gemini/gemini-3.5-flash-lite",
+      "latency": 1.4524540901184082,
+      "token_usage": {
+        "completion_tokens": 358,
+        "prompt_tokens": 31,
+        "total_tokens": 389,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": null,
+          "rejected_prediction_tokens": null,
+          "text_tokens": 358,
+          "image_tokens": null,
+          "video_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": null,
+          "image_tokens": null,
+          "text_tokens": 31,
+          "video_tokens": null,
+          "initial_prompt_tokens": null
+        },
+        "cache_read_input_tokens": null,
+        "cache_creation_input_tokens": null
+      },
+      "estimated_cost": 0.0009043,
+      "fallback_status": true,
+      "status": "success"
+    }
+  ]
+}

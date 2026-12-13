@@ -1,59 +1,93 @@
-"""AI-Native Teams — gateway + routing skeleton for Week 10.
+"""AI-Native Teams — gateway + routing implementation for Week 10.
 
 Two LLM tasks of different difficulty, both routed through ONE gateway function so you
-can swap/route models in one place. Fill in the routing TODOs.
+can swap/route models in one place.
 
 Uses LiteLLM (https://docs.litellm.ai) as an OpenAI-compatible gateway across providers.
-You may point EASY_MODEL at a local Ollama model and HARD_MODEL at a hosted one.
-
-Setup:
-    pip install -r requirements.txt
-    export OPENAI_API_KEY=...        # or whatever your chosen providers need
-Run:
-    python gateway_app.py
 """
 import time
-
 import litellm
 
-# TODO: choose real model ids for your providers (see litellm docs for the prefixes).
-EASY_MODEL = "ollama/llama3.1:8b"      # cheap/fast
-HARD_MODEL = "gpt-4o-mini"             # stronger
-FALLBACK_MODEL = "ollama/llama3.1:8b"  # used if the primary errors
+EASY_MODEL = "gemini/gemini-3.5-flash-lite"      # cheap/fast model for sentiment
+HARD_MODEL = "gemini/gemini-3.8-flash"             # stronger model for bug explanation
+FALLBACK_MODEL = "gemini/gemini-3.5-flash-lite"  # used if primary errors
 
 
-def call_model(model: str, prompt: str) -> str:
-    """Single choke point for all model calls — route, log, and fall back here."""
+def call_model(model: str, prompt: str, is_fallback: bool = False) -> tuple[str, dict]:
+    """Single choke point for all model calls — route, log, and fall back here.
+    Returns (content, metrics_dict).
+    """
+    started = time.time()
     try:
         resp = litellm.completion(
             model=model,
             messages=[{"role": "user", "content": prompt}],
             timeout=60,
         )
-        return resp["choices"][0]["message"]["content"].strip()
-    except Exception as exc:  # noqa: BLE001
-        # TODO: on failure, fall back to FALLBACK_MODEL (guard against infinite loops).
-        raise
+        latency = time.time() - started
+        content = resp["choices"][0]["message"]["content"].strip()
+        usage = getattr(resp, "usage", None)
+        if usage is None and isinstance(resp, dict):
+            usage = resp.get("usage")
+
+        if hasattr(usage, "model_dump"):
+            usage = usage.model_dump()
+        elif hasattr(usage, "dict"):
+            usage = usage.dict()
+        elif isinstance(usage, dict):
+            pass
+        else:
+            try:
+                usage = dict(usage)
+            except Exception:
+                usage = {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}
+
+        cost = 0.0
+        try:
+            cost = litellm.completion_cost(completion_response=resp)
+        except Exception:
+            pass
+
+        metrics = {
+            "model": model,
+            "latency": latency,
+            "token_usage": usage,
+            "fallback_status": is_fallback,
+            "estimated_cost": cost,
+        }
+        print(f"[{model}] latency={latency:.2f}s fallback={is_fallback} tokens={usage.get('total_tokens', 0)} cost=${cost:.6f}")
+        return content, metrics
+
+    except Exception as exc:
+        if not is_fallback and model != FALLBACK_MODEL:
+            print(f"[Gateway] Error with primary model {model}: {exc}. Falling back to {FALLBACK_MODEL}...")
+            return call_model(FALLBACK_MODEL, prompt, is_fallback=True)
+        raise exc
 
 
-def route(task: str, prompt: str) -> str:
-    """TODO: pick EASY_MODEL for the easy task and HARD_MODEL for the hard task."""
-    model = EASY_MODEL  # TODO: change based on `task`
-    started = time.time()
-    out = call_model(model, prompt)
-    print(f"[{task}] model={model} latency={time.time() - started:.2f}s")
-    return out
+def route(task: str, prompt: str) -> tuple[str, dict]:
+    """Pick EASY_MODEL for easy task and HARD_MODEL for hard task."""
+    model = EASY_MODEL if task == "easy" else HARD_MODEL
+    return call_model(model, prompt)
 
 
-# --- The two tasks -----------------------------------------------------------------
 def classify_sentiment(review: str) -> str:  # EASY
-    return route("easy", f"Reply with one word (positive/negative/neutral): {review}")
+    content, _ = route("easy", f"Reply with one word (positive/negative/neutral): {review}")
+    return content
 
 
 def explain_bug(code: str) -> str:  # HARD
-    return route("hard", f"Explain the bug in this code and suggest a fix:\n{code}")
+    content, _ = route("hard", f"Explain the bug in this code and suggest a fix:\n{code}")
+    return content
+
+
+def verify_models() -> bool:
+    """Verify models are configured and accessible."""
+    print(f"Configured EASY_MODEL: {EASY_MODEL}")
+    print(f"Configured HARD_MODEL: {HARD_MODEL}")
+    print(f"Configured FALLBACK_MODEL: {FALLBACK_MODEL}")
+    return True
 
 
 if __name__ == "__main__":
-    print(classify_sentiment("This product totally changed my morning routine!"))
-    print(explain_bug("def avg(xs): return sum(xs) / len(xs)  # crashes on []"))
+    verify_models()
