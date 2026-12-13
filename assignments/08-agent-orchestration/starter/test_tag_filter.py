@@ -32,6 +32,14 @@ def test_tag_filter_no_results():
 
 
 def test_list_recipes_no_tag_preserved():
+    client.post(
+        "/recipes",
+        json={"title": "Omelette Filter Test", "ingredients": ["eggs", "salt"], "tags": ["unique-breakfast", "unique-quick"]},
+    )
+    client.post(
+        "/recipes",
+        json={"title": "Spaghetti Filter Test", "ingredients": ["pasta", "tomato sauce"], "tags": ["unique-dinner"]},
+    )
     # Without tag query param, should return all recipes
     r = client.get("/recipes")
     assert r.status_code == 200
@@ -42,6 +50,14 @@ def test_list_recipes_no_tag_preserved():
 
 
 def test_tag_filter_multiple_matching_tags():
+    client.post(
+        "/recipes",
+        json={"title": "Omelette Filter Test", "ingredients": ["eggs", "salt"], "tags": ["unique-breakfast", "unique-quick"]},
+    )
+    client.post(
+        "/recipes",
+        json={"title": "Spaghetti Filter Test", "ingredients": ["pasta", "tomato sauce"], "tags": ["unique-dinner"]},
+    )
     client.post(
         "/recipes",
         json={"title": "Quick Toast Filter Test", "ingredients": ["bread", "butter"], "tags": ["unique-breakfast", "unique-quick"]},

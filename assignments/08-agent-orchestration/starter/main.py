@@ -11,6 +11,8 @@ Test:
     pytest
 """
 import json
+import math
+import re
 import sqlite3
 from contextlib import closing
 from pathlib import Path
@@ -140,4 +142,72 @@ def get_shopping_list(ids: str = ""):
                 ingredients.append(ing)
 
     return ingredients
+
+
+def parse_number(s: str) -> float:
+    s = s.strip()
+    if "/" in s:
+        parts = s.split("/")
+        if len(parts) == 2:
+            return float(parts[0]) / float(parts[1])
+    return float(s)
+
+
+def format_number(val: float) -> str:
+    if val.is_integer():
+        return str(int(val))
+    else:
+        return str(round(val, 2))
+
+
+@app.get("/recipes/{recipe_id}/scaled")
+def get_scaled_recipe(recipe_id: int, factor: float = 1.0):
+    try:
+        f = float(factor)
+    except (TypeError, ValueError):
+        raise HTTPException(status_code=400, detail="invalid factor format")
+
+    if not math.isfinite(f) or f <= 0:
+        raise HTTPException(status_code=400, detail="invalid factor format")
+
+    with closing(get_db()) as conn:
+        row = conn.execute("SELECT * FROM recipes WHERE id = ?", (recipe_id,)).fetchone()
+    if row is None:
+        raise HTTPException(status_code=404, detail="unknown recipe")
+
+    recipe = _row_to_recipe(row)
+    scaled_ingredients = []
+
+    range_regex = re.compile(r"^(\d*\.?\d+(?:/\d+)?)\s*(-|\bto\b)\s*(\d*\.?\d+(?:/\d+)?)(.*)", re.IGNORECASE)
+    single_regex = re.compile(r"^(\d+/\d+|\d*\.?\d+)(.*)")
+
+    for ing in recipe["ingredients"]:
+        ing_stripped = ing.strip()
+        range_match = range_regex.match(ing_stripped)
+        if range_match:
+            try:
+                low = parse_number(range_match.group(1)) * f
+                sep = range_match.group(2)
+                high = parse_number(range_match.group(3)) * f
+                rest = range_match.group(4)
+                sep_formatted = " to " if sep.lower() == "to" else sep
+                scaled_ingredients.append(f"{format_number(low)}{sep_formatted}{format_number(high)}{rest}")
+                continue
+            except (ValueError, ZeroDivisionError):
+                pass
+
+        single_match = single_regex.match(ing_stripped)
+        if single_match:
+            try:
+                val = parse_number(single_match.group(1)) * f
+                scaled_ingredients.append(f"{format_number(val)}{single_match.group(2)}")
+                continue
+            except (ValueError, ZeroDivisionError):
+                pass
+
+        scaled_ingredients.append(ing)
+
+    recipe["ingredients"] = scaled_ingredients
+    return recipe
+
 
