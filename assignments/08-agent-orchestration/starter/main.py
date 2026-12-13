@@ -93,3 +93,48 @@ def get_recipe(recipe_id: int):
     if row is None:
         raise HTTPException(status_code=404, detail="unknown recipe")
     return _row_to_recipe(row)
+
+
+@app.get("/shopping-list")
+def get_shopping_list(ids: str = ""):
+    if not ids.strip():
+        return []
+
+    raw_ids = ids.split(",")
+    recipe_ids = []
+    for raw_id in raw_ids:
+        raw_id = raw_id.strip()
+        if not raw_id:
+            continue
+        try:
+            recipe_ids.append(int(raw_id))
+        except ValueError:
+            raise HTTPException(status_code=400, detail="invalid id format")
+
+    if not recipe_ids:
+        return []
+
+    with closing(get_db()) as conn:
+        placeholders = ",".join("?" for _ in recipe_ids)
+        rows = conn.execute(
+            f"SELECT * FROM recipes WHERE id IN ({placeholders})",
+            recipe_ids,
+        ).fetchall()
+
+    found_recipes = {_row_to_recipe(r)["id"]: _row_to_recipe(r) for r in rows}
+
+    for rid in recipe_ids:
+        if rid not in found_recipes:
+            raise HTTPException(status_code=404, detail="unknown recipe")
+
+    ingredients = []
+    seen = set()
+    for rid in recipe_ids:
+        recipe = found_recipes[rid]
+        for ing in recipe["ingredients"]:
+            if ing not in seen:
+                seen.add(ing)
+                ingredients.append(ing)
+
+    return ingredients
+
