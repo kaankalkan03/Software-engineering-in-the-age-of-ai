@@ -1,27 +1,71 @@
-# Starter — Recipe Box
+# Event RSVP Application
 
-A tiny FastAPI + SQLite service with a static frontend. Your playground for concurrent
-agents and a generator–critic loop.
+A modern, full-stack Event RSVP and Management application built with AI assistance (Bolt.new) and verified through rigorous testing, security audits, and code reviews.
 
-## Setup
+---
+
+## Prerequisites
+
+- **Node.js**: Version 18.x or higher (`node -v`)
+- **npm**: Version 9.x or higher (`npm -v`)
+- **Database**: PostgreSQL (or configured persistent database backend)
+
+---
+
+## Installation
+
+1. Clone the repository and navigate to the project directory:
+   ```bash
+   cd event-rsvp
+   ```
+2. Install dependencies:
+   ```bash
+   npm ci
+   ```
+
+---
+
+## Environment Variables
+
+Copy `.env.example` to `.env` and configure your local environment settings:
 ```bash
-pip install -r requirements.txt
-pytest                      # 3 tests should pass
-uvicorn main:app --reload   # http://localhost:8000  (UI at /, docs at /docs)
+cp .env.example .env
 ```
 
-## Endpoints
-- `POST /recipes` `{ "title": ..., "ingredients": [...], "tags": [...] }`
-- `GET /recipes`, `GET /recipes/{id}`
+| Variable | Description | Default / Example |
+|---|---|---|
+| `DATABASE_URL` | Connection string for the persistent database | `postgresql://postgres:password@localhost:5432/event_rsvp` |
+| `PORT` | Local development port | `5173` |
+| `NODE_ENV` | Environment mode | `development` |
 
-## Parallel work with git worktrees
+---
+
+## Database Setup
+
+1. Ensure your PostgreSQL service is running.
+2. Create the target database:
+   ```sql
+   CREATE DATABASE event_rsvp;
+   ```
+3. Run any required migration/initialization scripts (or let the application auto-migrate on startup).
+
+---
+
+## Local Execution
+
+Start the development server:
 ```bash
-git worktree add ../recipe-task-a -b task-a
-git worktree add ../recipe-task-b -b task-b
+npm run dev
+```
+Open your browser and navigate to:
+```
+http://localhost:5173
 ```
 
-## Files
-- `main.py` — the app
-- `static/index.html` — minimal UI
-- `test_main.py` — pytest suite
-- `docs/TASKS.md` — independent tasks (safe to run in parallel)
+---
+
+## Build & Verification
+
+- **Build**: `npm run build`
+- **Lint**: `npm run lint`
+- **Type Check**: `npm run tsc` (or `npx tsc --noEmit`)
