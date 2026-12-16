@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f3ed">
+    <title>Quote of the Day</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="page-header">
+        <p class="eyebrow">A moment to reflect</p>
+        <h1>Quote of the Day</h1>
+      </header>
+
+      <section class="quote-card" aria-labelledby="quote-heading">
+        <h2 id="quote-heading" class="visually-hidden">Today's quote</h2>
+        <blockquote class="quote-block">
+          <p id="quote-text" class="quote-text"></p>
+          <footer id="quote-author" class="quote-author" hidden></footer>
+        </blockquote>
+
+        <div class="quote-actions">
+          <button id="new-quote" class="button button-primary" type="button">
+            New quote
+          </button>
+          <button
+            id="favorite-current"
+            class="button button-secondary"
+            type="button"
+            aria-pressed="false"
+          >
+            Add to favorites
+          </button>
+        </div>
+      </section>
+
+      <p id="status-message" class="status-message" role="status" aria-live="polite" aria-atomic="true"></p>
+
+      <section class="favorites-section" aria-labelledby="favorites-heading">
+        <div class="section-heading">
+          <p class="eyebrow">Keep what speaks to you</p>
+          <h2 id="favorites-heading">Your favorites</h2>
+        </div>
+        <p id="favorites-empty" class="empty-message">Your saved quotes will appear here.</p>
+        <ul id="favorites-list" class="favorites-list" aria-label="Saved quotes"></ul>
+      </section>
+    </main>
+  </body>
+</html>

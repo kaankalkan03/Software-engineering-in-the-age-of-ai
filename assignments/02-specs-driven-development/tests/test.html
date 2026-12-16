@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quote of the Day - Browser Tests</title>
+    <style>
+      body {
+        max-width: 52rem;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        color: #242a25;
+        font: 1rem/1.5 Arial, sans-serif;
+      }
+
+      button {
+        padding: 0.65rem 1rem;
+        font: inherit;
+      }
+
+      li[data-result="fail"] {
+        color: #8d392f;
+      }
+
+      li[data-result="pass"] {
+        color: #234537;
+      }
+
+      #app-frame {
+        position: fixed;
+        width: 1px;
+        height: 1px;
+        border: 0;
+        opacity: 0;
+        pointer-events: none;
+      }
+    </style>
+    <script src="test.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>Quote of the Day browser tests</h1>
+      <p id="test-summary" role="status" aria-live="polite">No tests have run.</p>
+      <button id="run-tests" type="button">Run browser tests</button>
+      <ol id="test-results"></ol>
+    </main>
+  </body>
+</html>
